@@ -56,8 +56,6 @@ Runs `node --test` (offline, using the cached PVGIS fixture):
 - hand-computed skydome physics cases
 - end-to-end pipeline from the cached fixture + radiance↔GHI physics self-check
 
-## Out of scope
+## Out of scope (for now)
 
-- NSRDB as a data source (README noted it was down; PVGIS is the intended replacement).
 - Monthly outputs (reference is yearly).
-- Germany-grid nearest-neighbour reprojection (a separate batch-resample step).
