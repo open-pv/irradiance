@@ -1,7 +1,7 @@
 // Skydome physics tests: isotropic diffuse, direct beam, and the all-hours quirk.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildHealpixGrid, buildSurfaceGeometry, timestepRadianceMap, aggregateSkydome, sunPixel } from '../src/skydome.js';
+import { buildHealpixGrid, timestepRadianceMap, aggregateSkydome, sunPixel } from '../src/skydome.js';
 import { getSolarPosition } from '../src/solar.js';
 
 const grid = buildHealpixGrid(4);
@@ -31,8 +31,7 @@ test('direct beam lands on exactly one above-horizon pixel as DNI/solid_angle', 
 test('single daylight hour produces values of DHI/pi (all-hours quirk = 1/1)', () => {
   const rows = [{ time: new Date('2018-07-15T12:00:00Z'), ghi: 100, dhi: 100, dni: 0 }];
   const solar = [getSolarPosition(rows[0].time, 50, 10)];
-  const geom = buildSurfaceGeometry(30, 180, grid);
-  const r = aggregateSkydome(rows, solar, grid, geom);
+  const r = aggregateSkydome(rows, solar, grid);
   assert.equal(r.totalTimesteps, 1);
   assert.equal(r.daylightTimesteps, 1);
   for (const i of above) assert.ok(Math.abs(r.values[i] - 100 / Math.PI) < 1e-9);
@@ -42,8 +41,7 @@ test('isotropic dome integrates to DHI (GHI without beam)', () => {
   // Integral of (DHI/pi)*cos(zenith) over the dome ≈ DHI. Coarse grid ~ few %.
   const rows = [{ time: new Date('2018-07-15T12:00:00Z'), ghi: 100, dhi: 100, dni: 0 }];
   const solar = [getSolarPosition(rows[0].time, 50, 10)];
-  const geom = buildSurfaceGeometry(30, 180, grid);
-  const r = aggregateSkydome(rows, solar, grid, geom);
+  const r = aggregateSkydome(rows, solar, grid);
   let integral = 0;
   for (let i = 0; i < grid.npix; i++) {
     if (r.values[i] > 0) {

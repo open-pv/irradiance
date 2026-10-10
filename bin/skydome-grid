@@ -5,8 +5,7 @@
 //
 // Usage:
 //   node bin/skydome-grid [-o outDir] [--lat-min 47] [--lat-max 55]
-//       [--lon-min 5] [--lon-max 16] [--step 0.2] [--rate 2] [--tilt 30]
-//       [--azimuth 180] [--albedo 0.2]
+//       [--lon-min 5] [--lon-max 16] [--step 0.2] [--rate 2]
 
 import { mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -14,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 import { fetchTMY } from '../src/pvgis.js';
 import { getSolarPosition } from '../src/solar.js';
-import { buildHealpixGrid, buildSurfaceGeometry, aggregateSkydome } from '../src/skydome.js';
+import { buildHealpixGrid, aggregateSkydome } from '../src/skydome.js';
 import { buildSkydomeJSON, writeSkydome } from '../src/output.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -28,7 +27,6 @@ Options:
   --lon-min/max      grid bounds (default 5 / 16, Germany west→east)
   --step <deg>       grid resolution (default 0.2)
   --rate <req/s>     max PVGIS requests per second (default 2)
-  --tilt/--azimuth/--albedo   POA surface params (defaults 30/180/0.2)
   -h, --help         show this help`;
 }
 
@@ -37,7 +35,6 @@ function parseArgs(argv) {
     out: join(__dirname, '..', 'grid'),
     latMin: 47, latMax: 55, lonMin: 5, lonMax: 16,
     step: 0.2, rate: 2,
-    tilt: 30, azimuth: 180, albedo: 0.2,
     help: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -51,9 +48,6 @@ function parseArgs(argv) {
       case '--lon-max': args.lonMax = next(); break;
       case '--step': args.step = next(); break;
       case '--rate': args.rate = next(); break;
-      case '--tilt': args.tilt = next(); break;
-      case '--azimuth': args.azimuth = next(); break;
-      case '--albedo': args.albedo = next(); break;
       case '-h': case '--help': args.help = true; break;
       default: throw new Error(`Unknown option: ${a}`);
     }
@@ -72,7 +66,6 @@ export async function main(argv = process.argv.slice(2)) {
 
   const nside = 4;
   const grid = buildHealpixGrid(nside);
-  const surfaceGeom = buildSurfaceGeometry(args.tilt, args.azimuth, grid);
 
   // Build grid point list.
   const points = [];
@@ -82,9 +75,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
   }
 
-  const config = {
-    nside, tilt: args.tilt, azimuth: args.azimuth, albedo: args.albedo,
-  };
+  const config = { nside };
 
   let skipped = 0, failed = 0, done = 0;
   const failures = [];
@@ -98,7 +89,7 @@ export async function main(argv = process.argv.slice(2)) {
     try {
       const input = await fetchTMY(lat, lon);
       const solarPositions = input.rows.map((r) => getSolarPosition(r.time, lat, lon));
-      const result = aggregateSkydome(input.rows, solarPositions, grid, surfaceGeom);
+      const result = aggregateSkydome(input.rows, solarPositions, grid);
       writeSkydome(outPath, buildSkydomeJSON(input, grid, result, {
         ...config, lat, lon,
       }));

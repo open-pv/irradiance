@@ -32,32 +32,6 @@ export function buildHealpixGrid(nside) {
   }
 }
 
-// Surface geometry for POA: cos(AOI) and visible-sky integration weights.
-export function buildSurfaceGeometry(tiltDeg, azDeg, grid) {
-  const tiltRad = tiltDeg * (PI / 180)
-  const azNavRad = azDeg * (PI / 180)
-  // Surface normal in East, North, Up (matches notebooks, up-component tilt).
-  const nx = Math.sin(tiltRad) * Math.sin(azNavRad)
-  const ny = Math.sin(tiltRad) * Math.cos(azNavRad)
-  const nz = Math.cos(tiltRad)
-  const norm = Math.hypot(nx, ny, nz)
-  const normal = [nx / norm, ny / norm, nz / norm]
-
-  const visibleIndices = []
-  const weights = []
-  grid.pixels.forEach((p, i) => {
-    const cosAoi =
-      p.direction[0] * normal[0] +
-      p.direction[1] * normal[1] +
-      p.direction[2] * normal[2]
-    if (p.elevation_rad > 1e-6 && cosAoi > 1e-9) {
-      visibleIndices.push(i)
-      weights.push(cosAoi * grid.pixel_solid_angle)
-    }
-  })
-  return { normal, visibleIndices, weights }
-}
-
 // Map a solar (zenith, azimuth_nav) to the RING pixel index (matches healpy).
 export function sunPixel(grid, zenithDeg, azimuthNavDeg) {
   const elevationRad = (90 - zenithDeg) * (PI / 180)
@@ -91,24 +65,14 @@ export function timestepRadianceMap({ dhi, dni, zenith, azimuth }, grid) {
   return map
 }
 
-// POA (sky-only) for one timestep from its radiance map.
-export function poaFromMap(map, surfaceGeom) {
-  let poa = 0
-  for (let k = 0; k < surfaceGeom.visibleIndices.length; k++) {
-    poa += map[surfaceGeom.visibleIndices[k]] * surfaceGeom.weights[k]
-  }
-  return Math.max(0, poa)
-}
-
 // Aggregate an annual dome. rows: { time, ghi, dhi, dni }; solar: precomputed
-// per-row { zenith, azimuth }. POA is sky-only (ground term left at 0).
-export function aggregateSkydome(rows, solarPositions, grid, surfaceGeom) {
+// per-row { zenith, azimuth }.
+export function aggregateSkydome(rows, solarPositions, grid) {
   const npix = grid.npix
   const radianceAccumulator = new Float64Array(npix)
 
   const daylightIndices = []
   let totalGhi = 0
-  let poaSum = 0
 
   for (let t = 0; t < rows.length; t++) {
     const r = rows[t]
@@ -124,8 +88,6 @@ export function aggregateSkydome(rows, solarPositions, grid, surfaceGeom) {
       grid,
     )
     for (let i = 0; i < npix; i++) radianceAccumulator[i] += map[i]
-
-    poaSum += poaFromMap(map, surfaceGeom)
   }
 
   const totalTimesteps = rows.length
@@ -141,7 +103,6 @@ export function aggregateSkydome(rows, solarPositions, grid, surfaceGeom) {
   }
   avgDhiDaylight = daylight ? avgDhiDaylight / daylight : 0
   avgDniDaylight = daylight ? avgDniDaylight / daylight : 0
-  const avgPoaDaylight = daylight ? poaSum / daylight : 0
 
   // Per-pixel values: average over daylight, then the all-hours quirk
   // (multiply by daylight/total == divide by total_timesteps).
@@ -163,7 +124,6 @@ export function aggregateSkydome(rows, solarPositions, grid, surfaceGeom) {
     averageGhiDaylight: avgGhiDaylight,
     averageDhiDaylight: avgDhiDaylight,
     averageDniDaylight: avgDniDaylight,
-    averagePoaDaylight: avgPoaDaylight,
     maxAverageRadiance,
   }
 }

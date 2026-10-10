@@ -6,22 +6,21 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseTMY } from '../src/pvgis.js';
 import { getSolarPosition } from '../src/solar.js';
-import { buildHealpixGrid, buildSurfaceGeometry, aggregateSkydome } from '../src/skydome.js';
+import { buildHealpixGrid, aggregateSkydome } from '../src/skydome.js';
 import { buildSkydomeJSON } from '../src/output.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const fixture = JSON.parse(readFileSync(join(__dirname, 'fixtures/tmy_50.0_10.0.json'), 'utf8'));
 const ref = JSON.parse(readFileSync(join(__dirname, 'data/irradiance_50.0_10.0_2018_yearly.json'), 'utf8'));
 
-const cfg = { lat: 50, lon: 10, tilt: 30, azimuth: 180, albedo: 0.2, nside: 4 };
+const cfg = { lat: 50, lon: 10, nside: 4 };
 
 test('pipeline runs offline from fixture and yields a complete skydome', () => {
   const input = parseTMY(fixture);
   assert.equal(input.rows.length, 8760);
   const solar = input.rows.map((r) => getSolarPosition(r.time, cfg.lat, cfg.lon));
   const grid = buildHealpixGrid(cfg.nside);
-  const geom = buildSurfaceGeometry(cfg.tilt, cfg.azimuth, grid);
-  const result = aggregateSkydome(input.rows, solar, grid, geom);
+  const result = aggregateSkydome(input.rows, solar, grid);
   const out = buildSkydomeJSON(input, grid, result, cfg);
 
   // Schema.

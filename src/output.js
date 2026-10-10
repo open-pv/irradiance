@@ -33,12 +33,8 @@ export function buildSkydomeJSON(input, grid, result, config) {
       average_ghi_daylight: result.averageGhiDaylight,
       average_dhi_daylight: result.averageDhiDaylight,
       average_dni_daylight: result.averageDniDaylight,
-      average_poa_daylight: result.averagePoaDaylight,
       max_average_radiance: result.maxAverageRadiance,
       pixel_solid_angle: grid.pixel_solid_angle,
-      surface_tilt_deg: config.tilt,
-      surface_azimuth_deg: config.azimuth,
-      albedo: config.albedo,
       start_date: pvgis.start_date,
       end_date: pvgis.end_date,
       // PVGIS provenance.
