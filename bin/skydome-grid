@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// Batch: generate the full skydome JSON for every point on a lat/lon grid.
+// Skips points whose output file already exists, so reruns (or a larger region
+// like all of Europe) only fill in the missing points.
+//
+// Usage:
+//   node bin/skydome-grid [-o outDir] [--lat-min 47] [--lat-max 55]
+//       [--lon-min 5] [--lon-max 16] [--step 0.2] [--rate 2] [--tilt 30]
+//       [--azimuth 180] [--albedo 0.2]
+
+import { mkdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { fetchTMY } from '../src/pvgis.js';
+import { getSolarPosition } from '../src/solar.js';
+import { buildHealpixGrid, buildSurfaceGeometry, aggregateSkydome } from '../src/skydome.js';
+import { buildSkydomeJSON, writeSkydome } from '../src/output.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+function usage() {
+  return `Usage: skydome-grid [options]
+
+Options:
+  --out <dir>        output directory (default: <repo>/grid)
+  --lat-min/max      grid bounds (default 47 / 55, Germany south→north)
+  --lon-min/max      grid bounds (default 5 / 16, Germany west→east)
+  --step <deg>       grid resolution (default 0.2)
+  --rate <req/s>     max PVGIS requests per second (default 2)
+  --tilt/--azimuth/--albedo   POA surface params (defaults 30/180/0.2)
+  -h, --help         show this help`;
+}
+
+function parseArgs(argv) {
+  const args = {
+    out: join(__dirname, '..', 'grid'),
+    latMin: 47, latMax: 55, lonMin: 5, lonMax: 16,
+    step: 0.2, rate: 2,
+    tilt: 30, azimuth: 180, albedo: 0.2,
+    help: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const next = () => parseFloat(argv[++i]);
+    switch (a) {
+      case '--out': args.out = argv[++i]; break;
+      case '--lat-min': args.latMin = next(); break;
+      case '--lat-max': args.latMax = next(); break;
+      case '--lon-min': args.lonMin = next(); break;
+      case '--lon-max': args.lonMax = next(); break;
+      case '--step': args.step = next(); break;
+      case '--rate': args.rate = next(); break;
+      case '--tilt': args.tilt = next(); break;
+      case '--azimuth': args.azimuth = next(); break;
+      case '--albedo': args.albedo = next(); break;
+      case '-h': case '--help': args.help = true; break;
+      default: throw new Error(`Unknown option: ${a}`);
+    }
+  }
+  return args;
+}
+
+// Round to 1 decimal so grid steps like 0.2 stay exact and filenames use ".0".
+const r1 = (x) => Math.round(x * 10) / 10;
+
+export async function main(argv = process.argv.slice(2)) {
+  const args = parseArgs(argv);
+  if (args.help) { console.log(usage()); return 0; }
+
+  mkdirSync(args.out, { recursive: true });
+
+  const nside = 4;
+  const grid = buildHealpixGrid(nside);
+  const surfaceGeom = buildSurfaceGeometry(args.tilt, args.azimuth, grid);
+
+  // Build grid point list.
+  const points = [];
+  for (let lat = args.latMin; lat <= args.latMax + 1e-9; lat = r1(lat + args.step)) {
+    for (let lon = args.lonMin; lon <= args.lonMax + 1e-9; lon = r1(lon + args.step)) {
+      points.push({ lat: r1(lat), lon: r1(lon) });
+    }
+  }
+
+  const config = {
+    nside, tilt: args.tilt, azimuth: args.azimuth, albedo: args.albedo,
+  };
+
+  let skipped = 0, failed = 0, done = 0;
+  const failures = [];
+  const minIntervalMs = 1000 / args.rate;
+
+  for (const { lat, lon } of points) {
+    const outPath = join(args.out, `irradiance_${lat.toFixed(1)}_${lon.toFixed(1)}_yearly.json`);
+    if (existsSync(outPath)) { skipped++; continue; }
+
+    const t0 = Date.now();
+    try {
+      const input = await fetchTMY(lat, lon);
+      const solarPositions = input.rows.map((r) => getSolarPosition(r.time, lat, lon));
+      const result = aggregateSkydome(input.rows, solarPositions, grid, surfaceGeom);
+      writeSkydome(outPath, buildSkydomeJSON(input, grid, result, {
+        ...config, lat, lon,
+      }));
+      done++;
+      console.log(`OK  (${lat.toFixed(1)}, ${lon.toFixed(1)}) -> ${basename(outPath)}`);
+    } catch (err) {
+      failed++;
+      failures.push(`${lat.toFixed(1)},${lon.toFixed(1)}`);
+      console.error(`FAIL (${lat.toFixed(1)}, ${lon.toFixed(1)}): ${err.message}`);
+    }
+
+    // Pace to --rate req/s.
+    const elapsed = Date.now() - t0;
+    const wait = minIntervalMs - elapsed;
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  }
+
+  console.log(`\nDone: ${done} generated, ${skipped} skipped, ${failed} failed (of ${points.length}).`);
+  if (failures.length) {
+    console.log(`Failed points (rerun to retry): ${failures.join(' ')}`);
+  }
+  return failed ? 1 : 0;
+}
+
+function basename(p) { return p.split('/').pop(); }
+
+main()
+  .then((code) => process.exit(code))
+  .catch((err) => {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  });

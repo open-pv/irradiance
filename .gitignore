@@ -9,5 +9,8 @@ dist/
 build/
 *.log
 
+# Batch grid output
+grid/
+
 # OS files
 .DS_Store
