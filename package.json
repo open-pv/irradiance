@@ -1,0 +1,19 @@
+{
+  "name": "skydome",
+  "version": "1.0.0",
+  "description": "Build a HEALPix sky radiance dome from PVGIS TMY irradiance data.",
+  "type": "module",
+  "bin": {
+    "skydome": "bin/skydome"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "suncalc": "^2.1.1"
+  }
+}

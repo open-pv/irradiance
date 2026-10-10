@@ -1,0 +1,518 @@
+{
+  "data": [
+    {
+      "altitude_deg": 78.28,
+      "azimuth_deg": 45,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 78.28,
+      "azimuth_deg": 315,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 78.28,
+      "azimuth_deg": 225,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 78.28,
+      "azimuth_deg": 135,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 67.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 22.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 337.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 292.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 247.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 202.5,
+      "average_radiance_W_m2_sr": 53.392
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 157.5,
+      "average_radiance_W_m2_sr": 28.059
+    },
+    {
+      "altitude_deg": 66.44,
+      "azimuth_deg": 112.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 45,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 15,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 345,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 315,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 285,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 255,
+      "average_radiance_W_m2_sr": 37.344
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 225,
+      "average_radiance_W_m2_sr": 89.413
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 195,
+      "average_radiance_W_m2_sr": 78.717
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 165,
+      "average_radiance_W_m2_sr": 95.284
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 135,
+      "average_radiance_W_m2_sr": 81.75
+    },
+    {
+      "altitude_deg": 54.34,
+      "azimuth_deg": 105,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 78.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 56.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 33.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 11.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 348.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 326.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 303.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 281.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 258.75,
+      "average_radiance_W_m2_sr": 75.877
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 236.25,
+      "average_radiance_W_m2_sr": 94.879
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 213.75,
+      "average_radiance_W_m2_sr": 75.609
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 191.25,
+      "average_radiance_W_m2_sr": 60.218
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 168.75,
+      "average_radiance_W_m2_sr": 66.975
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 146.25,
+      "average_radiance_W_m2_sr": 76.758
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 123.75,
+      "average_radiance_W_m2_sr": 119.55
+    },
+    {
+      "altitude_deg": 41.81,
+      "azimuth_deg": 101.25,
+      "average_radiance_W_m2_sr": 75.976
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 90,
+      "average_radiance_W_m2_sr": 81.234
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 67.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 45,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 22.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 0,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 337.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 315,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 292.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 270,
+      "average_radiance_W_m2_sr": 75.227
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 247.5,
+      "average_radiance_W_m2_sr": 66.32
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 225,
+      "average_radiance_W_m2_sr": 57.007
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 202.5,
+      "average_radiance_W_m2_sr": 62.12
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 180,
+      "average_radiance_W_m2_sr": 69.168
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 157.5,
+      "average_radiance_W_m2_sr": 68.494
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 135,
+      "average_radiance_W_m2_sr": 60.48
+    },
+    {
+      "altitude_deg": 30,
+      "azimuth_deg": 112.5,
+      "average_radiance_W_m2_sr": 75.743
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 78.75,
+      "average_radiance_W_m2_sr": 74.916
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 56.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 33.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 11.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 348.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 326.25,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 303.75,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 281.25,
+      "average_radiance_W_m2_sr": 68.052
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 258.75,
+      "average_radiance_W_m2_sr": 62.749
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 236.25,
+      "average_radiance_W_m2_sr": 62.985
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 213.75,
+      "average_radiance_W_m2_sr": 63.267
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 191.25,
+      "average_radiance_W_m2_sr": 44.705
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 168.75,
+      "average_radiance_W_m2_sr": 53.018
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 146.25,
+      "average_radiance_W_m2_sr": 62.017
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 123.75,
+      "average_radiance_W_m2_sr": 63.637
+    },
+    {
+      "altitude_deg": 19.47,
+      "azimuth_deg": 101.25,
+      "average_radiance_W_m2_sr": 66.44
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 90,
+      "average_radiance_W_m2_sr": 55.334
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 67.5,
+      "average_radiance_W_m2_sr": 52.652
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 45,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 22.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 0,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 337.5,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 315,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 292.5,
+      "average_radiance_W_m2_sr": 47.503
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 270,
+      "average_radiance_W_m2_sr": 42.562
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 247.5,
+      "average_radiance_W_m2_sr": 43.848
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 225,
+      "average_radiance_W_m2_sr": 50.197
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 202.5,
+      "average_radiance_W_m2_sr": 35.585
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 180,
+      "average_radiance_W_m2_sr": 21.144
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 157.5,
+      "average_radiance_W_m2_sr": 37.5
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 135,
+      "average_radiance_W_m2_sr": 44.069
+    },
+    {
+      "altitude_deg": 9.59,
+      "azimuth_deg": 112.5,
+      "average_radiance_W_m2_sr": 55.463
+    }
+  ],
+  "metadata": {
+    "nside": 4,
+    "latitude": 50,
+    "longitude": 10,
+    "total_timesteps_in_period": 8760,
+    "valid_timesteps_for_aggregation": 8760,
+    "daylight_timesteps_processed": 4442,
+    "total_ghi_period": 1156732,
+    "average_ghi_daylight": 260.4079243583971,
+    "average_dhi_daylight": 130.9957226474561,
+    "average_dni_daylight": 247.69160738406188,
+    "average_poa_daylight": 276.98794062559824,
+    "max_average_radiance": 235.76291446496097,
+    "pixel_solid_angle": 0.06544984694978735,
+    "surface_tilt_deg": 30,
+    "surface_azimuth_deg": 180,
+    "albedo": 0.2,
+    "start_date": "2006-01-01T00:00:00.000Z",
+    "end_date": "2018-12-31T23:00:00.000Z",
+    "elevation": 287,
+    "radiation_db": "PVGIS-SARAH3",
+    "meteo_db": "ERA5",
+    "months_selected": [
+      {
+        "month": 1,
+        "year": 2006
+      },
+      {
+        "month": 2,
+        "year": 2021
+      },
+      {
+        "month": 3,
+        "year": 2006
+      },
+      {
+        "month": 4,
+        "year": 2015
+      },
+      {
+        "month": 5,
+        "year": 2013
+      },
+      {
+        "month": 6,
+        "year": 2017
+      },
+      {
+        "month": 7,
+        "year": 2020
+      },
+      {
+        "month": 8,
+        "year": 2007
+      },
+      {
+        "month": 9,
+        "year": 2010
+      },
+      {
+        "month": 10,
+        "year": 2007
+      },
+      {
+        "month": 11,
+        "year": 2012
+      },
+      {
+        "month": 12,
+        "year": 2018
+      }
+    ],
+    "source": "PVGIS-TMY"
+  }
+}
