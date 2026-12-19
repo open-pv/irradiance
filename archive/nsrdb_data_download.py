@@ -18,7 +18,7 @@ API_KEY = os.getenv("API_KEY")
 if API_KEY is None:
     print("API_KEY not found in .env file")
 else:
-    print(f"API_KEY: {API_KEY}")
+    print(f"API_KEY loaded (ends in ...{API_KEY[-4:]})")
     
     
 # Access an API variable (replace "API_KEY" with your actual variable name)
@@ -31,7 +31,7 @@ EMAIL = os.getenv("EMAIL")
 if EMAIL is None:
     print("EMAIL not found in .env file")
 else:
-    print(f"EMAIL: {EMAIL}")
+    print("EMAIL loaded")
     
     
     
@@ -329,8 +329,7 @@ def main():
         'api_key': API_KEY,
         'email': EMAIL,
     }
-    print(f"main loop email {EMAIL}")
-    print(f"main loop API {API_KEY}")
+    print(f"main loop: credentials loaded")
     
     for name in ['2017','2018','2019']:
         print(f"Processing name: {name}")
